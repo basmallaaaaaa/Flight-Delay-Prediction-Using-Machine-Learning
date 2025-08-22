@@ -9,6 +9,25 @@ airline_encoder = pickle.load(open("Airlines_encoder.pkl", "rb"))
 origin_encoder = pickle.load(open("OriginCityName_encoder.pkl", "rb"))
 dest_encoder = pickle.load(open("DestCityName_encoder.pkl", "rb"))
 
+# === Airline options ===
+airline_options = [
+    "American Airlines", "Southwest Airlines", "Delta Airlines",
+    "United Airlines", "Alaska Airlines", "JetBlue Airways",
+    "Spirit Airlines", "Frontier Airlines", "Allegiant Air", "Hawaiian Airlines"
+]
+
+# === City options (use for both origin & destination) ===
+city_options = [
+    "Des Moines, IA", "Salt Lake City, UT", "San Jose, CA", "Orlando, FL", "Miami, FL",
+    "New York, NY", "Fort Lauderdale, FL", "Washington, DC", "Tampa, FL", "Boston, MA",
+    "Las Vegas, NV", "Panama City, FL", "Charleston, SC", "Austin, TX", "Newark, NJ",
+    "Atlanta, GA", "Portland, ME", "Fayetteville, AR", "Dallas, TX", "Charlotte, NC",
+    "Seattle, WA", "Philadelphia, PA", "Dallas/Fort Worth, TX", "Chicago, IL",
+    "Nashville, TN", "Houston, TX", "San Francisco, CA", "Columbus, OH",
+    "Los Angeles, CA", "Denver, CO", "San Antonio, TX", "Ontario, CA",
+    # ✨ كمل باقي المدن اللي عندك هنا
+]
+
 # === Streamlit App ===
 st.title("✈️ Flight Delay Prediction")
 st.write("Fill in the flight details to predict whether the flight will be delayed or not.")
@@ -20,9 +39,9 @@ with st.form(key="flight_form"):
     day_of_month = st.slider("Day of Month", 1, 31, 1)
     day_of_week = st.slider("Day of Week (1 = Mon ... 7 = Sun)", 1, 7, 1)
 
-    airline = st.text_input("Airline (enter the code/name as in your data)")
-    origin = st.text_input("Origin City Name")
-    dest = st.text_input("Destination City Name")
+    airline = st.selectbox("Airline", airline_options)
+    origin = st.selectbox("Origin City Name", city_options)
+    dest = st.selectbox("Destination City Name", city_options)
 
     dep_delay = st.number_input("Departure Delay (minutes)", value=0.0)
     arr_delay = st.number_input("Arrival Delay (minutes)", value=0.0)
